@@ -1,0 +1,197 @@
+Starting application...
+Database 'project_db' is ready.
+Schema already present. Skipping database.sql execution.
+Database schema has been initialized/verified.
+Database initialization complete.
+Database already has users, skipping seeding
+=== DATABASE DEBUG INFO ===
+Users in database: 21
+  - ID: 1, Username: 'Super Admin', Role: admin
+  - ID: 2, Username: 'Mr. David Lee', Role: teacher
+  - ID: 3, Username: 'Alice Smith', Role: student
+  - ID: 4, Username: 'Placid Mathew', Role: student
+  - ID: 56, Username: '__demo__Ms. Priya Sharma', Role: teacher
+  - ID: 57, Username: '__demo__Mr. Rajan Mehta', Role: teacher
+  - ID: 58, Username: '__demo__Ms. Anita Verma', Role: teacher
+  - ID: 59, Username: '__demo__Mr. Suresh Kumar', Role: teacher
+  - ID: 60, Username: '__demo__Ms. Kavita Nair', Role: teacher
+  - ID: 61, Username: '__demo__Aarav Singh', Role: student
+  - ID: 62, Username: '__demo__Diya Patel', Role: student
+  - ID: 63, Username: '__demo__Rohan Gupta', Role: student
+  - ID: 64, Username: '__demo__Sneha Reddy', Role: student
+  - ID: 65, Username: '__demo__Arjun Nair', Role: student
+  - ID: 66, Username: '__demo__Pooja Iyer', Role: student
+  - ID: 67, Username: '__demo__Karan Malhotra', Role: student
+  - ID: 68, Username: '__demo__Meera Joshi', Role: student
+  - ID: 69, Username: '__demo__Vikram Rao', Role: student
+  - ID: 70, Username: '__demo__Ananya Sharma', Role: student
+  - ID: 71, Username: '__demo__Rahul Verma', Role: student
+  - ID: 72, Username: '__demo__Priya Kapoor', Role: student
+Teachers in database: 6
+  - ID: 1, User ID: 2, Name: 'Mr. David Lee'
+  - ID: 17, User ID: 56, Name: 'Ms. Priya Sharma'
+  - ID: 18, User ID: 57, Name: 'Mr. Rajan Mehta'
+  - ID: 19, User ID: 58, Name: 'Ms. Anita Verma'
+  - ID: 20, User ID: 59, Name: 'Mr. Suresh Kumar'
+  - ID: 21, User ID: 60, Name: 'Ms. Kavita Nair'
+Students in database: 14
+  - ID: 1, User ID: 3, Name: 'Alice Smith', Roll: 'C10-001', Class ID: 1
+  - ID: 2, User ID: 4, Name: 'Placid Mathew', Roll: '120135', Class ID: 1
+  - ID: 39, User ID: 61, Name: 'Aarav Singh', Roll: 'C9-D01', Class ID: 4
+  - ID: 40, User ID: 62, Name: 'Diya Patel', Roll: 'C9-D02', Class ID: 4
+  - ID: 41, User ID: 63, Name: 'Rohan Gupta', Roll: 'C9-D03', Class ID: 4
+  - ID: 42, User ID: 64, Name: 'Sneha Reddy', Roll: 'C10-D01', Class ID: 1
+  - ID: 43, User ID: 65, Name: 'Arjun Nair', Roll: 'C10-D02', Class ID: 1
+  - ID: 44, User ID: 66, Name: 'Pooja Iyer', Roll: 'C10-D03', Class ID: 1
+  - ID: 45, User ID: 67, Name: 'Karan Malhotra', Roll: 'C11-D01', Class ID: 2
+  - ID: 46, User ID: 68, Name: 'Meera Joshi', Roll: 'C11-D02', Class ID: 2
+  - ID: 47, User ID: 69, Name: 'Vikram Rao', Roll: 'C11-D03', Class ID: 2
+  - ID: 48, User ID: 70, Name: 'Ananya Sharma', Roll: 'C12-D01', Class ID: 3
+  - ID: 49, User ID: 71, Name: 'Rahul Verma', Roll: 'C12-D02', Class ID: 3
+  - ID: 50, User ID: 72, Name: 'Priya Kapoor', Roll: 'C12-D03', Class ID: 3
+=== END DEBUG INFO ===
+Database seeding complete.
+=== DATABASE DEBUG INFO ===
+Users in database: 21
+  - ID: 1, Username: 'Super Admin', Role: admin
+  - ID: 2, Username: 'Mr. David Lee', Role: teacher
+  - ID: 3, Username: 'Alice Smith', Role: student
+  - ID: 4, Username: 'Placid Mathew', Role: student
+  - ID: 56, Username: '__demo__Ms. Priya Sharma', Role: teacher
+  - ID: 57, Username: '__demo__Mr. Rajan Mehta', Role: teacher
+  - ID: 58, Username: '__demo__Ms. Anita Verma', Role: teacher
+  - ID: 59, Username: '__demo__Mr. Suresh Kumar', Role: teacher
+  - ID: 60, Username: '__demo__Ms. Kavita Nair', Role: teacher
+  - ID: 61, Username: '__demo__Aarav Singh', Role: student
+  - ID: 62, Username: '__demo__Diya Patel', Role: student
+  - ID: 63, Username: '__demo__Rohan Gupta', Role: student
+  - ID: 64, Username: '__demo__Sneha Reddy', Role: student
+  - ID: 65, Username: '__demo__Arjun Nair', Role: student
+  - ID: 66, Username: '__demo__Pooja Iyer', Role: student
+  - ID: 67, Username: '__demo__Karan Malhotra', Role: student
+  - ID: 68, Username: '__demo__Meera Joshi', Role: student
+  - ID: 69, Username: '__demo__Vikram Rao', Role: student
+  - ID: 70, Username: '__demo__Ananya Sharma', Role: student
+  - ID: 71, Username: '__demo__Rahul Verma', Role: student
+  - ID: 72, Username: '__demo__Priya Kapoor', Role: student
+Teachers in database: 6
+  - ID: 1, User ID: 2, Name: 'Mr. David Lee'
+  - ID: 17, User ID: 56, Name: 'Ms. Priya Sharma'
+  - ID: 18, User ID: 57, Name: 'Mr. Rajan Mehta'
+  - ID: 19, User ID: 58, Name: 'Ms. Anita Verma'
+  - ID: 20, User ID: 59, Name: 'Mr. Suresh Kumar'
+  - ID: 21, User ID: 60, Name: 'Ms. Kavita Nair'
+Students in database: 14
+  - ID: 1, User ID: 3, Name: 'Alice Smith', Roll: 'C10-001', Class ID: 1
+  - ID: 2, User ID: 4, Name: 'Placid Mathew', Roll: '120135', Class ID: 1
+  - ID: 39, User ID: 61, Name: 'Aarav Singh', Roll: 'C9-D01', Class ID: 4
+  - ID: 40, User ID: 62, Name: 'Diya Patel', Roll: 'C9-D02', Class ID: 4
+  - ID: 41, User ID: 63, Name: 'Rohan Gupta', Roll: 'C9-D03', Class ID: 4
+  - ID: 42, User ID: 64, Name: 'Sneha Reddy', Roll: 'C10-D01', Class ID: 1
+  - ID: 43, User ID: 65, Name: 'Arjun Nair', Roll: 'C10-D02', Class ID: 1
+  - ID: 44, User ID: 66, Name: 'Pooja Iyer', Roll: 'C10-D03', Class ID: 1
+  - ID: 45, User ID: 67, Name: 'Karan Malhotra', Roll: 'C11-D01', Class ID: 2
+  - ID: 46, User ID: 68, Name: 'Meera Joshi', Roll: 'C11-D02', Class ID: 2
+  - ID: 47, User ID: 69, Name: 'Vikram Rao', Roll: 'C11-D03', Class ID: 2
+  - ID: 48, User ID: 70, Name: 'Ananya Sharma', Roll: 'C12-D01', Class ID: 3
+  - ID: 49, User ID: 71, Name: 'Rahul Verma', Roll: 'C12-D02', Class ID: 3
+  - ID: 50, User ID: 72, Name: 'Priya Kapoor', Roll: 'C12-D03', Class ID: 3
+=== END DEBUG INFO ===
+Database 'project_db' is ready.
+Schema already present. Skipping database.sql execution.
+Database schema has been initialized/verified.
+Database already has users, skipping seeding
+=== DATABASE DEBUG INFO ===
+Users in database: 21
+  - ID: 1, Username: 'Super Admin', Role: admin
+  - ID: 2, Username: 'Mr. David Lee', Role: teacher
+  - ID: 3, Username: 'Alice Smith', Role: student
+  - ID: 4, Username: 'Placid Mathew', Role: student
+  - ID: 56, Username: '__demo__Ms. Priya Sharma', Role: teacher
+  - ID: 57, Username: '__demo__Mr. Rajan Mehta', Role: teacher
+  - ID: 58, Username: '__demo__Ms. Anita Verma', Role: teacher
+  - ID: 59, Username: '__demo__Mr. Suresh Kumar', Role: teacher
+  - ID: 60, Username: '__demo__Ms. Kavita Nair', Role: teacher
+  - ID: 61, Username: '__demo__Aarav Singh', Role: student
+  - ID: 62, Username: '__demo__Diya Patel', Role: student
+  - ID: 63, Username: '__demo__Rohan Gupta', Role: student
+  - ID: 64, Username: '__demo__Sneha Reddy', Role: student
+  - ID: 65, Username: '__demo__Arjun Nair', Role: student
+  - ID: 66, Username: '__demo__Pooja Iyer', Role: student
+  - ID: 67, Username: '__demo__Karan Malhotra', Role: student
+  - ID: 68, Username: '__demo__Meera Joshi', Role: student
+  - ID: 69, Username: '__demo__Vikram Rao', Role: student
+  - ID: 70, Username: '__demo__Ananya Sharma', Role: student
+  - ID: 71, Username: '__demo__Rahul Verma', Role: student
+  - ID: 72, Username: '__demo__Priya Kapoor', Role: student
+Teachers in database: 6
+  - ID: 1, User ID: 2, Name: 'Mr. David Lee'
+  - ID: 17, User ID: 56, Name: 'Ms. Priya Sharma'
+  - ID: 18, User ID: 57, Name: 'Mr. Rajan Mehta'
+  - ID: 19, User ID: 58, Name: 'Ms. Anita Verma'
+  - ID: 20, User ID: 59, Name: 'Mr. Suresh Kumar'
+  - ID: 21, User ID: 60, Name: 'Ms. Kavita Nair'
+Students in database: 14
+  - ID: 1, User ID: 3, Name: 'Alice Smith', Roll: 'C10-001', Class ID: 1
+  - ID: 2, User ID: 4, Name: 'Placid Mathew', Roll: '120135', Class ID: 1
+  - ID: 39, User ID: 61, Name: 'Aarav Singh', Roll: 'C9-D01', Class ID: 4
+  - ID: 40, User ID: 62, Name: 'Diya Patel', Roll: 'C9-D02', Class ID: 4
+  - ID: 41, User ID: 63, Name: 'Rohan Gupta', Roll: 'C9-D03', Class ID: 4
+  - ID: 42, User ID: 64, Name: 'Sneha Reddy', Roll: 'C10-D01', Class ID: 1
+  - ID: 43, User ID: 65, Name: 'Arjun Nair', Roll: 'C10-D02', Class ID: 1
+  - ID: 44, User ID: 66, Name: 'Pooja Iyer', Roll: 'C10-D03', Class ID: 1
+  - ID: 45, User ID: 67, Name: 'Karan Malhotra', Roll: 'C11-D01', Class ID: 2Exception in thread Thread-2 (_do_auth):
+Traceback (most recent call last):
+  File "C:\Program Files\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "b:\PROJECT CLASS 12\main.py", line 1341, in _do_auth
+    user_id, role, assignment, success, branch_id = dm.authenticate_user(username, password)
+                                                    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "b:\PROJECT CLASS 12\core\data_manager.py", line 158, in authenticate_user
+    cursor.execute("SELECT branch_id FROM users WHERE id = %s", (user_id,))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\cursor.py", line 416, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        read_timeout=self._read_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        write_timeout=self._write_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\_decorating.py", line 89, in handle_cnx_method
+    raise err
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\_decorating.py", line 85, in handle_cnx_method
+    return cnx_method(cnx, *args, **kwargs)
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\connection.py", line 984, in cmd_query
+    result = self._handle_result(
+        self._send_cmd(
+    ...<6 lines>...
+        write_timeout,
+    )
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\_decorating.py", line 89, in handle_cnx_method
+    raise err
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\_decorating.py", line 85, in handle_cnx_method
+    return cnx_method(cnx, *args, **kwargs)
+  File "C:\Users\PLACID\AppData\Roaming\Python\Python313\site-packages\mysql\connector\connection.py", line 745, in _handle_result
+    raise get_exception(packet)
+mysql.connector.errors.ProgrammingError: 1054 (42S22): Unknown column 'branch_id' in 'field list'
+
+  - ID: 46, User ID: 68, Name: 'Meera Joshi', Roll: 'C11-D02', Class ID: 2
+  - ID: 47, User ID: 69, Name: 'Vikram Rao', Roll: 'C11-D03', Class ID: 2
+  - ID: 48, User ID: 70, Name: 'Ananya Sharma', Roll: 'C12-D01', Class ID: 3
+  - ID: 49, User ID: 71, Name: 'Rahul Verma', Roll: 'C12-D02', Class ID: 3
+  - ID: 50, User ID: 72, Name: 'Priya Kapoor', Roll: 'C12-D03', Class ID: 3
+=== END DEBUG INFO ===
+seed_super_admin error: 1054 (42S22): Unknown column 'branch_id' in 'field list'
+Showing main window.
+Authentication successful for user 'Alice Smith' with role 'student'
+Application finished.

@@ -1,0 +1,60 @@
+import sys as _sys, os as _os
+_BASE = _os.path.dirname(_os.path.abspath(__file__))
+for _pkg in ("core", "ui", "services", "security", "utils"):
+    _p = _os.path.join(_BASE, _pkg)
+    if _p not in _sys.path:
+        _sys.path.insert(0, _p)
+del _sys, _os, _BASE, _pkg, _p
+
+import tkinter as tk
+from tkinter import Toplevel, scrolledtext, filedialog, messagebox
+import customtkinter as ctk
+
+# ── Python 3.13 fix: _root() TypeError in _report_exception & _nametowidget ─
+def _patched_report_exception(self):
+    import sys, traceback
+    exc = sys.exc_info()
+    if exc[0]:
+        traceback.print_exception(*exc)
+
+def _patched_nametowidget(self, name):
+    """Patched nametowidget that skips _root() call on Python 3.13."""
+    w = self
+    if not name:
+        return w
+    if name[0] == '.':
+        try:
+            w = self._root()
+        except TypeError:
+            # Python 3.13: _root() fails when class is named 'App'
+            import tkinter as _tk
+            w = _tk._default_root
+            if w is None:
+                return self
+        name = name[1:]
+    import tkinter as _tk
+    while name:
+        i = name.find('.')
+        if i >= 0:
+            part, name = name[:i], name[i+1:]
+        else:
+            part, name = name, ''
+        try:
+            w = w.children[part]
+        except (KeyError, AttributeError):
+            return self
+    return w
+
+tk.Misc._report_exception = _patched_report_exception
+tk.Misc.nametowidget = _patched_nametowidget
+tk.Misc._nametowidget = _patched_nametowidget
+# ─────────────────────────────────────────────────────────────────────────────
+import data_manager as dm
+import csv
+import json
+import mysql.connector
+import textwrap
+import time 
+from tkinter import ttk
+import shutil
+from PIL import Image, ImageTk

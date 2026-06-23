@@ -1,0 +1,50 @@
+                    f"Current: {A}/{T} ({current_pct*100:.1f}%)  ·  "
+                    f"After skipping {can_skip}: "
+                    f"{A}/{T+can_skip} = {A/(T+can_skip)*100:.1f}%",
+                    good=True)
+        else:
+            # ── BELOW target: how many must they attend? ──────────────────
+            # ceil((target*T - A) / (1 - target))
+            import math
+            need = math.ceil((target * T - A) / (1 - target))
+            if need <= 0:
+                need = 0
+                self._set_result(
+                    "✅", f"You've just reached {tpct:.0f}%!",
+                    "Keep attending to stay above the threshold.",
+                    good=True)
+            else:
+                new_A = A + need
+                new_T = T + need
+                self._set_result(
+                    "📚",
+                    f"Attend the next {need} class{'es' if need != 1 else ''} "
+                    f"to reach {tpct:.0f}%.",
+                    f"Current: {A}/{T} ({current_pct*100:.1f}%)  ·  "
+                    f"After attending {need}: "
+                    f"{new_A}/{new_T} = {new_A/new_T*100:.1f}%",
+                    good=False)
+
+    def _set_result(self, icon: str, headline: str, sub: str,
+                    good: bool = True, neutral: bool = False):
+        if neutral:
+            card_bg  = ("#F4F4F5", "#27272A")
+            card_bdr = ("#E4E4E7", "#3F3F46")
+            h_color  = ("#52525B", "#A1A1AA")
+        elif good:
+            card_bg  = ("#F0FDF4", "#052E16")
+            card_bdr = ("#6EE7B7", "#065F46")
+            h_color  = ("#065F46", "#6EE7B7")
+        else:
+            card_bg  = ("#FFF7ED", "#1C1005")
+            card_bdr = ("#FCD34D", "#78350F")
+            h_color  = ("#92400E", "#FCD34D")
+
+        self._result_card.configure(fg_color=card_bg, border_color=card_bdr)
+        self._result_icon.configure(text=icon)
+        self._result_headline.configure(text=headline, text_color=h_color)
+        self._result_sub.configure(text=sub)
+
+    def destroy(self):
+        self._alive = False
+        super().destroy()

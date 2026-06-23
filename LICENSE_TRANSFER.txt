@@ -1,0 +1,297 @@
+================================================================================
+          SDMAS — INTELLECTUAL PROPERTY TRANSFER AGREEMENT
+          School Data Management and Analytics System v1.0.0
+================================================================================
+
+DOCUMENT TYPE:   Full Source-Code & Intellectual Property Transfer
+EFFECTIVE DATE:  [DATE OF TRANSACTION]
+REFERENCE ID:    SDMAS-XFER-[YYYYMMDD]-001
+
+--------------------------------------------------------------------------------
+PARTIES
+--------------------------------------------------------------------------------
+
+TRANSFEROR ("Seller"):
+  Name    : [SELLER FULL LEGAL NAME]
+  Address : [SELLER ADDRESS]
+  Email   : [SELLER EMAIL]
+  ID/EIN  : [GOVERNMENT ID OR TAX NUMBER]
+
+TRANSFEREE ("Buyer"):
+  Name    : [BUYER FULL LEGAL NAME / COMPANY NAME]
+  Address : [BUYER ADDRESS]
+  Email   : [BUYER EMAIL]
+  ID/EIN  : [GOVERNMENT ID OR TAX NUMBER]
+
+--------------------------------------------------------------------------------
+RECITALS
+--------------------------------------------------------------------------------
+
+WHEREAS, the Seller has independently developed the software system described
+herein and holds all intellectual property rights thereto;
+
+WHEREAS, the Buyer desires to acquire full, exclusive, and irrevocable ownership
+of all such intellectual property rights;
+
+NOW, THEREFORE, in consideration of the agreed purchase price and the mutual
+covenants set forth herein, the parties agree as follows:
+
+--------------------------------------------------------------------------------
+ARTICLE 1 — SUBJECT MATTER OF TRANSFER
+--------------------------------------------------------------------------------
+
+1.1  SYSTEM DESCRIPTION
+
+     The transferred work is the "School Data Management and Analytics System"
+     (hereinafter "SDMAS"), an enterprise-grade Python desktop application
+     comprising:
+
+     (a) All Python source code files (.py) across the following packages:
+         core/, security/, services/, ui/, utils/ and all sub-packages thereof.
+
+     (b) The complete MySQL production schema (database.sql), SQLite offline
+         schema and versioned migration framework (core/sqlite_schema.py).
+
+     (c) All build automation scripts: SDMAS.spec, build_zip.py,
+         installer/SDMAS_Setup.iss.
+
+     (d) All technical documentation in the Documentation/ directory:
+         README.md, ARCHITECTURE.md, DEVELOPER_HANDOFF.md,
+         API_REFERENCE.md, QUICKSTART.md, FEATURES_SUMMARY.md,
+         SETUP_GUIDE.md.
+
+     (e) All configuration templates: .env.example, requirements.txt,
+         pyrightconfig.json.
+
+     (f) All static assets contained in the assets/ directory.
+
+     (g) The complete git commit history as of the transfer date.
+
+1.2  CRYPTOGRAPHIC VERIFICATION
+
+     The integrity of the delivered package is attested by the file
+     SHA256SUMS.txt included in the root of this archive. The Buyer
+     SHOULD verify all file hashes before accepting the deliverable.
+
+     Verification command (Windows PowerShell):
+         Get-Content SHA256SUMS.txt | ForEach-Object {
+             $hash, $file = $_ -split '  ', 2
+             $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+             if ($actual -eq $hash) { "OK: $file" } else { "FAIL: $file" }
+         }
+
+     Verification command (Linux / macOS):
+         sha256sum -c SHA256SUMS.txt
+
+--------------------------------------------------------------------------------
+ARTICLE 2 — SCOPE OF RIGHTS TRANSFERRED
+--------------------------------------------------------------------------------
+
+2.1  FULL AND EXCLUSIVE TRANSFER
+
+     The Seller hereby irrevocably assigns, transfers, and conveys to the Buyer
+     all right, title, and interest in and to the SDMAS system, including
+     without limitation:
+
+     (a) All copyrights, including the exclusive rights to reproduce, distribute,
+         prepare derivative works, publicly display, and publicly perform the work
+         under 17 U.S.C. § 106 (or equivalent legislation in the applicable
+         jurisdiction).
+
+     (b) All trade secret rights in the source code, algorithms, database schema,
+         security architecture, and proprietary techniques embedded therein.
+
+     (c) The right to sublicense, sell, resell, relicense, or further assign any
+         or all of the transferred rights to any third party without restriction
+         and without further consent from or compensation to the Seller.
+
+     (d) The right to file for patent protection on any novel methods or systems
+         embodied in the transferred work.
+
+     (e) The right to rebrand, rename, or otherwise alter the work and all
+         derivative products therefrom.
+
+2.2  RESERVATION OF RIGHTS
+
+     The Seller retains NO rights in the SDMAS system following execution of
+     this agreement, including no right to use, copy, or distribute the system
+     or any portion thereof, except as expressly agreed in writing by the Buyer.
+
+2.3  MORAL RIGHTS WAIVER
+
+     To the maximum extent permitted by applicable law, the Seller waives all
+     moral rights (droit moral) in the SDMAS system, including any right of
+     attribution or right of integrity.
+
+--------------------------------------------------------------------------------
+ARTICLE 3 — CONSIDERATION
+--------------------------------------------------------------------------------
+
+3.1  PURCHASE PRICE
+
+     In full and final consideration for the transfer described herein, the
+     Buyer shall pay to the Seller the agreed sum of:
+
+         USD [AGREED AMOUNT] (_____ United States Dollars)
+
+     Payment shall be made via [PAYMENT METHOD] on or before [PAYMENT DATE].
+
+3.2  PAYMENT CONFIRMATION
+
+     Transaction Reference : [TRANSACTION ID / RECEIPT NUMBER]
+     Payment Date          : [DATE PAYMENT CLEARED]
+     Amount Paid           : USD [AMOUNT]
+
+3.3  RECEIPT ACKNOWLEDGEMENT
+
+     The Seller acknowledges receipt of the full purchase price and confirms
+     that no further sums are owed by the Buyer with respect to this transfer.
+
+--------------------------------------------------------------------------------
+ARTICLE 4 — SELLER'S WARRANTIES AND REPRESENTATIONS
+--------------------------------------------------------------------------------
+
+The Seller warrants and represents to the Buyer that, as of the effective date:
+
+4.1  The Seller is the sole, original author of the SDMAS system and holds
+     clear, unencumbered title to all intellectual property rights therein.
+
+4.2  The SDMAS system does not infringe any patent, copyright, trade secret,
+     or other intellectual property right of any third party.
+
+4.3  All third-party libraries and packages used by SDMAS are listed in
+     requirements.txt and are incorporated under open-source licenses
+     (MIT, BSD, Apache 2.0, or LGPL) that permit commercial use, distribution,
+     and modification without royalty obligation. The Buyer shall verify
+     current license terms before commercialising any derivative product.
+
+4.4  The SDMAS system has not been previously sold, assigned, licensed, or
+     otherwise encumbered in any manner inconsistent with this transfer.
+
+4.5  There are no pending or threatened legal proceedings relating to the
+     ownership or validity of the transferred intellectual property.
+
+4.6  No portion of the SDMAS codebase was developed under any employment
+     agreement, contractor agreement, or work-for-hire arrangement that would
+     vest ownership in any third party.
+
+--------------------------------------------------------------------------------
+ARTICLE 5 — DELIVERABLES AND ACCEPTANCE
+--------------------------------------------------------------------------------
+
+5.1  The Seller shall deliver to the Buyer the complete source package as
+     described in Article 1, structured as:
+
+         SDMAS_Source_Buyout_[DATE]/
+         ├── SHA256SUMS.txt
+         ├── LICENSE_TRANSFER.txt
+         └── SDMAS_Buyout_Package/
+             └── [complete project directory tree]
+
+5.2  The Buyer shall have [14] calendar days from the date of delivery to
+     inspect the deliverables and raise any deficiency notice in writing.
+
+5.3  Silence after the inspection period constitutes unconditional acceptance.
+
+5.4  In the event of a deficiency notice, the Seller shall remedy the
+     identified deficiencies within [7] calendar days at no additional cost.
+
+--------------------------------------------------------------------------------
+ARTICLE 6 — POST-TRANSFER OBLIGATIONS
+--------------------------------------------------------------------------------
+
+6.1  TRANSITION ASSISTANCE
+
+     The Seller agrees to provide up to [X] hours of technical transition
+     assistance at no additional charge within [30] days of the transfer date.
+     Additional assistance beyond this scope shall be negotiated separately.
+
+6.2  NON-COMPETE
+
+     The Seller agrees not to develop, market, or sell a substantially similar
+     school management system for a period of [2 years] from the effective date,
+     within the geographic scope of [SPECIFY JURISDICTION / WORLDWIDE].
+
+6.3  NON-DISCLOSURE
+
+     The Seller shall keep confidential all proprietary business information,
+     customer data, and technical details of the Buyer's intended use of the
+     SDMAS system, indefinitely.
+
+6.4  FURTHER ASSURANCES
+
+     The Seller agrees to execute any additional documents, including patent
+     assignment forms, copyright registration transfers, or domain name
+     transfers, as reasonably requested by the Buyer to perfect the Buyer's
+     title to the transferred intellectual property.
+
+--------------------------------------------------------------------------------
+ARTICLE 7 — LIMITATION OF LIABILITY
+--------------------------------------------------------------------------------
+
+7.1  THE SDMAS SYSTEM IS TRANSFERRED "AS-IS" WITH RESPECT TO FUNCTIONALITY.
+     THE SELLER'S LIABILITY FOR ANY CLAIM ARISING FROM THIS AGREEMENT SHALL
+     NOT EXCEED THE TOTAL PURCHASE PRICE PAID.
+
+7.2  IN NO EVENT SHALL THE SELLER BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+     SPECIAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS, ARISING FROM
+     THE USE OR INABILITY TO USE THE SDMAS SYSTEM.
+
+--------------------------------------------------------------------------------
+ARTICLE 8 — GOVERNING LAW AND DISPUTE RESOLUTION
+--------------------------------------------------------------------------------
+
+8.1  This Agreement shall be governed by the laws of [JURISDICTION / STATE /
+     COUNTRY], without regard to its conflict-of-law provisions.
+
+8.2  Any dispute arising under this Agreement shall be resolved by binding
+     arbitration under the rules of [ARBITRATION BODY], with proceedings
+     conducted in [CITY, COUNTRY], in the English language.
+
+--------------------------------------------------------------------------------
+ARTICLE 9 — ENTIRE AGREEMENT
+--------------------------------------------------------------------------------
+
+This Agreement constitutes the entire agreement between the parties with respect
+to the subject matter hereof and supersedes all prior negotiations, representations,
+warranties, and understandings. This Agreement may be amended only by a written
+instrument signed by both parties.
+
+--------------------------------------------------------------------------------
+SIGNATURES
+--------------------------------------------------------------------------------
+
+By signing below, each party acknowledges that they have read, understood, and
+agree to be bound by all terms of this Agreement.
+
+
+TRANSFEROR (SELLER):
+
+  Signature  : ___________________________________
+  Print Name : ___________________________________
+  Date       : ___________________________________
+  Witness    : ___________________________________
+
+
+TRANSFEREE (BUYER):
+
+  Signature  : ___________________________________
+  Print Name : ___________________________________
+  Title      : ___________________________________  (if signing on behalf of company)
+  Date       : ___________________________________
+  Witness    : ___________________________________
+
+
+--------------------------------------------------------------------------------
+NOTARISATION (OPTIONAL BUT RECOMMENDED FOR LARGE TRANSACTIONS)
+--------------------------------------------------------------------------------
+
+  Notary Public Name : ___________________________________
+  Commission Expires : ___________________________________
+  Seal / Stamp       :
+
+
+================================================================================
+END OF DOCUMENT
+SDMAS-XFER-[YYYYMMDD]-001 | Page 1 of 1
+================================================================================

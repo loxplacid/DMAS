@@ -1,0 +1,120 @@
+                ctk.CTkLabel(r, text=subj, font=("Segoe UI Variable", 12),
+                             text_color=("#52525B", "#A1A1AA"), anchor="w").pack(side="left")
+                ctk.CTkLabel(r, text=f"{avg}%", font=("Segoe UI Variable", 12, "normal"),
+                             text_color=("#09090B", "#FAFAFA")).pack(side="right")
+    
+    def _detect_at_risk(self):
+        class_dialog = ClassSelectionDialog(self, "Select Class for At-Risk Detection")
+        class_name = class_dialog.get_input()
+        if not class_name:
+            return
+        
+        try:
+            conn = dm.get_db_connection()
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute("""
+                SELECT s.id, s.name, s.roll_no, AVG(sc.score) as avg_score
+                FROM students s
+                LEFT JOIN scores sc ON s.id = sc.student_id
+                LEFT JOIN classes c ON s.class_id = c.id
+                WHERE c.name = %s
+                GROUP BY s.id
+                HAVING avg_score < 50 OR avg_score IS NULL
+            """, (class_name,))
+            at_risk = cursor.fetchall()
+            conn.close()
+            
+            if at_risk:
+                msg = f"At-Risk Students in {class_name}:\n\n"
+                for student in at_risk:
+                    avg = student['avg_score'] if student['avg_score'] else 0
+                    msg += f"• {student['name']} ({student['roll_no']}) - Avg: {avg:.1f}%\n"
+                messagebox.showwarning("At-Risk Students", msg)
+            else:
+                messagebox.showinfo("Good News", f"No at-risk students found in {class_name}!")
+        except Exception as e:
+            messagebox.showerror("Error", f"Detection failed: {str(e)}")
+    
+    def _show_class_analytics(self):
+        conn = dm.get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT c.id, c.name as class_name,
+                COUNT(DISTINCT s.id) as total_students,
+                COUNT(DISTINCT sc.id) as total_scores,
+                AVG(sc.score) as avg_score
+            FROM classes c
+            LEFT JOIN students s ON c.id = s.class_id
+            LEFT JOIN scores sc ON s.id = sc.student_id
+            GROUP BY c.id, c.name
+        """)
+        analytics = cursor.fetchall()
+        conn.close()
+        
+        win = ctk.CTkToplevel(self)
+        win.title("Class Analytics")
+        win.geometry("800x600")
+        
+        frame = ctk.CTkFrame(win, fg_color=("#FFFFFF", "#18181B"))
+        frame.pack(fill="both", expand=True, padx=30, pady=30)
+        
+        ctk.CTkLabel(frame, text="📊 Class Performance Overview", font=ctk.CTkFont(size=24, weight="normal"),
+                    text_color=("#059669", "#34D399")).pack(pady=20)
+        
+        scroll = ctk.CTkScrollableFrame(frame, fg_color=("#FAFAFA", "#09090B"))
+        scroll.pack(fill="both", expand=True, padx=20, pady=10)
+        
+        for cls in analytics:
+            card = ctk.CTkFrame(scroll, fg_color=("#FFFFFF", "#18181B"), corner_radius=15, border_width=2, border_color=("#059669", "#10B981"))
+            card.pack(fill="x", pady=15, padx=10)
+            
+            ctk.CTkLabel(card, text=cls['class_name'], font=ctk.CTkFont(size=20, weight="normal"),
+                        text_color=("#4F46E5", "#6366F1")).pack(pady=15, padx=20, anchor="w")
+            
+            stats_grid = ctk.CTkFrame(card, fg_color="transparent")
+            stats_grid.pack(fill="x", padx=20, pady=10)
+            
+            stat_frame = ctk.CTkFrame(stats_grid, fg_color=("#FAFAFA", "#09090B"), corner_radius=8)
+            stat_frame.pack(side="left", expand=True, fill="both", padx=5, pady=5)
+            ctk.CTkLabel(stat_frame, text="👥 Students", font=ctk.CTkFont(size=12), 
+                        text_color=("#52525B", "#A1A1AA")).pack(pady=(10,5))
+            ctk.CTkLabel(stat_frame, text=str(cls['total_students']), font=ctk.CTkFont(size=16, weight="normal"),
+                        text_color=("#09090B", "#FAFAFA")).pack(pady=(0,10))
+            
+            ctk.CTkLabel(card, text="Score data not available yet", font=ctk.CTkFont(size=12),
+                        text_color=("#52525B", "#A1A1AA")).pack(pady=10)
+            
+            # Show score stats if available
+            if cls.get('total_scores', 0) > 0:
+                stats_grid = ctk.CTkFrame(card, fg_color="transparent")
+                stats_grid.pack(fill="x", padx=20, pady=10)
+                
+                stat_frame2 = ctk.CTkFrame(stats_grid, fg_color=("#FAFAFA", "#09090B"), corner_radius=8)
+                stat_frame2.pack(side="left", expand=True, fill="both", padx=5, pady=5)
+                ctk.CTkLabel(stat_frame2, text="📊 Avg Score", font=ctk.CTkFont(size=12), 
+                            text_color=("#52525B", "#A1A1AA")).pack(pady=(10,5))
+                avg = cls.get('avg_score', 0) or 0
+                ctk.CTkLabel(stat_frame2, text=f"{avg:.1f}%", font=ctk.CTkFont(size=16, weight="normal"),
+                            text_color=("#09090B", "#FAFAFA")).pack(pady=(0,10))
+
+
+if __name__ == "__main__":
+    print("Starting application...")
+    dm.initialize_database_from_sql_file()
+    print("Database initialization complete.")
+    dm.seed_default_data()
+    print("Database seeding complete.")
+    dm.debug_database_state()  # Debug database state
+    app = App()
+    app.withdraw()
+
+    splash = SplashScreen(app)
+
+    def show_main_window():
+        print("Showing main window.")
+        splash.destroy()
+        app.deiconify()
+
+    app.after(3000, show_main_window)
+    app.mainloop()
+    print("Application finished.")

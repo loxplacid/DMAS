@@ -1,0 +1,11 @@
+{
+  "pythonVersion": "3.13",
+  "extraPaths": [
+    "core",
+    "ui",
+    "services",
+    "security",
+    "utils"
+  ],
+  "typeCheckingMode": "off"
+}

@@ -1,0 +1,3 @@
+Replaced: 5
+pack_forget remaining: 2
+_close occurrences: 5

@@ -1,0 +1,20 @@
+def delete_paper(paper_id: int) -> str:
+    """Delete a paper record. Returns file_path so caller can remove the file."""
+    conn = get_db_connection()
+    if not conn:
+        return ""
+    cur = conn.cursor(dictionary=True)
+    try:
+        cur.execute("SELECT file_path FROM question_papers WHERE id=%s", (paper_id,))
+        row = cur.fetchone()
+        if not row:
+            return ""
+        cur.execute("DELETE FROM question_papers WHERE id=%s", (paper_id,))
+        conn.commit()
+        return row["file_path"]
+    except Exception:
+        conn.rollback()
+        return ""
+    finally:
+        cur.close()
+        conn.close()
