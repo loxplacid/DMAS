@@ -1,4 +1,6 @@
 import customtkinter as ctk
+from ui.sidebar import Sidebar
+from ui.view_manager import ViewManager
 
 class App(ctk.CTk):
     def __init__(self):
@@ -13,32 +15,22 @@ class App(ctk.CTk):
         # Dictionary to hold all the frames
         self.frames = {}
 
-        # Function to switch frames
-        def show_frame(frame_class):
-            frame_name = frame_class.__name__
-            if frame_name not in self.frames:
-                frame = frame_class(self.container, self)
-                frame.grid(row=0, column=0, sticky="nsew")
-                self.frames[frame_name] = frame
-            self.frames[frame_name].tkraise()
+        # Initialize sidebar and view manager
+        self.sidebar = Sidebar(self, on_nav=self.show_frame)
+        self.sidebar.pack(side="left", fill="y")
 
-        # Example frames
-        class HomeFrame(ctk.CTkFrame):
-            def __init__(self, parent, controller):
-                super().__init__(parent)
-                ctk.CTkLabel(self, text="Home").pack(pady=20)
+        self.view_manager = ViewManager(self.container)
 
-        class SettingsFrame(ctk.CTkFrame):
-            def __init__(self, parent, controller):
-                super().__init__(parent)
-                ctk.CTkLabel(self, text="Settings").pack(pady=20)
+    def show_frame(self, frame_class):
+        # Destroy any existing frame in the container
+        for widget in self.container.winfo_children():
+            widget.destroy()
 
-        # Create buttons to switch frames
-        self.button_home = ctk.CTkButton(self, text="Home", command=lambda: show_frame(HomeFrame))
-        self.button_home.pack(side="left", padx=10)
-        self.button_settings = ctk.CTkButton(self, text="Settings", command=lambda: show_frame(SettingsFrame))
-        self.button_settings.pack(side="right", padx=10)
+        # Create and pack the new frame
+        frame = frame_class(self.container)
+        frame.pack(side="top", fill="both", expand=True)
+        self.frames[frame_class.__name__] = frame
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     app = App()
     app.mainloop()
