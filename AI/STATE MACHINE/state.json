@@ -1,0 +1,10 @@
+{
+  "current_state": "IDLE",
+  "owner": "orchestrator",
+  "task_id": "TASK-001",
+  "assigned": null,
+  "review": null,
+  "qa": null,
+  "docs": false,
+  "merge": false
+}

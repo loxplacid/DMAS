@@ -69,3 +69,4 @@ desktop.ini
 config_local.py
 secrets.json
 credentials.json
+.aider*

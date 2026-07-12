@@ -1,0 +1,43 @@
+roles:
+
+  architect:
+    model: qwen3-coder-30b-a3b
+    temperature: 0.2
+
+  backend:
+    model: qwen3-coder-30b-a3b
+    temperature: 0.2
+
+  frontend:
+    model: qwen2.5-coder-14b
+    temperature: 0.2
+
+  database:
+    model: qwen2.5-coder-14b
+    temperature: 0.2
+
+  reviewer:
+    model: qwen3-coder-30b-a3b
+    temperature: 0.2
+
+  qa:
+    model: qwen2.5-coder-7b
+    temperature: 0.2
+
+  docs:
+    model: qwen2.5-coder-7b
+    temperature: 0.2
+
+default_model_fallback:
+  model: qwen2.5-coder-7b
+  temperature: 0.3
+
+paths:
+
+  agents: AI/AGENTS
+
+  context: AI/CONTEXT
+
+  tasks: AI/TASKS
+
+  state: AI/STATE_MACHINE/state.json
