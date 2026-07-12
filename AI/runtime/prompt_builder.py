@@ -55,6 +55,7 @@ class PromptBuilder:
             
             # Persist the final synthesized instruction set out to the framework outbox
             self._loader.write(Path("runtime") / "outbox" / "prompt.md", full_prompt)
+            self._last_prompt = full_prompt
             
             return full_prompt
 
@@ -62,6 +63,16 @@ class PromptBuilder:
             err_msg = f"Critical framework synthesis interruption: {str(e)}"
             logger.error(err_msg)
             raise PromptBuilderError(err_msg)
+
+    def save_last_prompt(self) -> None:
+        """Persist the most recently built prompt to the framework outbox.
+
+        This is used as an exit action in config.yaml pipeline stages.
+        If no prompt has been built yet, this is a no-op.
+        """
+        if hasattr(self, "_last_prompt") and self._last_prompt:
+            self._loader.write(Path("runtime") / "outbox" / "prompt.md", self._last_prompt)
+            logger.info("Saved last prompt to runtime/outbox/prompt.md")
 
     def _assemble_sections(self, sections: Dict[str, str]) -> str:
         """Helper method to format and encapsulate structural headers for prompt delivery."""
