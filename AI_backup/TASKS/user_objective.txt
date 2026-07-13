@@ -1,1 +1,0 @@
-Complete the structural reorganization of the UI to eliminate multi-window popups and enforce unified dynamic frame switching.
